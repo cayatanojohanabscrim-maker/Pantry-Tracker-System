@@ -1,0 +1,1 @@
+@extends('layouts.app') @section('title','Add Item') @section('content')<h1 class="h3 mb-4">Add Item</h1><div class="card"><div class="card-body p-4"><form method="POST" action="{{ route('items.store') }}">@csrf @include('items._form',['item'=>new \App\Models\Item])</form></div></div>@endsection

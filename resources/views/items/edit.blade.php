@@ -1,0 +1,1 @@
+@extends('layouts.app') @section('title','Edit Item') @section('content')<h1 class="h3 mb-4">Edit Item</h1><div class="card"><div class="card-body p-4"><form method="POST" action="{{ route('items.update',$item) }}">@csrf @method('PUT') @include('items._form')</form></div></div>@endsection

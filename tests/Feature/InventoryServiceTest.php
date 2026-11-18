@@ -1,0 +1,9 @@
+<?php
+namespace Tests\Feature;
+use App\Models\Category;use App\Models\Donation;use App\Models\Donor;use App\Models\Item;use App\Services\InventoryService;use Illuminate\Foundation\Testing\RefreshDatabase;use Illuminate\Validation\ValidationException;use Tests\TestCase;
+class InventoryServiceTest extends TestCase {
+ use RefreshDatabase;
+ private function records():array{$category=Category::create(['name'=>'Food']);$donor=Donor::create(['name'=>'Test Donor','type'=>'individual']);$a=Item::create(['name'=>'Rice','category_id'=>$category->id,'unit'=>'kg','quantity'=>5,'low_stock_threshold'=>2]);$b=Item::create(['name'=>'Beans','category_id'=>$category->id,'unit'=>'cans','quantity'=>3,'low_stock_threshold'=>2]);return compact('donor','a','b');}
+ public function test_create_update_item_change_and_delete_keep_stock_correct():void{extract($this->records());$service=app(InventoryService::class);$donation=$service->createDonation(['donor_id'=>$donor->id,'item_id'=>$a->id,'quantity'=>20,'date_received'=>today()->toDateString(),'notes'=>null]);$this->assertSame(25,$a->fresh()->quantity);$service->updateDonation($donation,['donor_id'=>$donor->id,'item_id'=>$b->id,'quantity'=>7,'date_received'=>today()->toDateString(),'notes'=>null]);$this->assertSame(5,$a->fresh()->quantity);$this->assertSame(10,$b->fresh()->quantity);$service->deleteDonation($donation->fresh());$this->assertSame(3,$b->fresh()->quantity);$this->assertDatabaseMissing('donations',['id'=>$donation->id]);}
+ public function test_delete_is_blocked_if_reversal_would_make_stock_negative():void{extract($this->records());$donation=Donation::create(['donor_id'=>$donor->id,'item_id'=>$a->id,'quantity'=>10,'date_received'=>today()]);$this->expectException(ValidationException::class);app(InventoryService::class)->deleteDonation($donation);}
+}
