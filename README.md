@@ -25,7 +25,7 @@ The two account seeders reset their respective demo passwords and reactivate tho
 Install Git, Composer, and XAMPP with PHP 8.2 or newer on the Windows computer that will host the app. Client computers only need a browser. Replace the example GitHub URL with your repository URL.
 
 ```powershell
-git clone https://github.com/YOUR-ACCOUNT/YOUR-REPOSITORY.git pantryTrackerSystem
+git clone https://github.com/cayatanojohanabscrim-maker/Pantry-Tracker-System.git pantryTrackerSystem
 cd pantryTrackerSystem
 ```
 
@@ -37,7 +37,7 @@ If this project is still only on your computer, create an empty GitHub repositor
 git add .
 git status --short
 git commit -m "Add community pantry tracker"
-git remote add origin https://github.com/YOUR-ACCOUNT/YOUR-REPOSITORY.git
+git remote add origin https://github.com/cayatanojohanabscrim-maker/Pantry-Tracker-System.git
 git push -u origin main
 ```
 
